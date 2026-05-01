@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mohamed Ahmed Emam | Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:#ddd;color:#111;overflow-x:hidden;}
+
+/* RIGHT NAV */
+.rnav{position:fixed;right:16px;top:50%;transform:translateY(-50%);background:#1500ff;border-radius:50px;padding:12px 8px;display:flex;flex-direction:column;gap:16px;align-items:center;z-index:1000;}
+.rnav a{color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;}
+.rnav svg{width:20px;height:20px;fill:#fff;}
+
+/* LEFT SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;width:280px;height:100vh;display:flex;flex-direction:column;z-index:990;transition:opacity .4s,transform .4s;opacity:0;transform:translateX(-20px);pointer-events:none;}
+.sidebar.show{opacity:1;transform:translateX(0);pointer-events:all;}
+.sb-photo{width:100%;height:38%;background:#bbb;overflow:hidden;position:relative;cursor:pointer;}
+.sb-photo img{width:100%;height:100%;object-fit:cover;object-position:top;}
+.sb-photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#888;font-size:13px;}
+.sb-menu{flex:1;background:#1500ff;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;}
+.sb-menu::before,.sb-menu::after{content:'●';color:#fff;font-size:8px;position:absolute;left:20px;}
+.sb-menu::before{top:16px;} .sb-menu::after{bottom:16px;}
+.sb-menu a{color:#fff;text-decoration:none;font-size:17px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:8px;transition:.2s;}
+.sb-menu a:hover{opacity:.7;}
+.sb-menu a.active::before{content:'▶';font-size:11px;}
+.sb-menu a:not(.active)::before{content:'';width:15px;display:inline-block;}
+
+/* SECTIONS */
+section{min-height:100vh;position:relative;}
+
+/* COVER */
+#cover{background:#111;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.cover-bg{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 12px),repeating-linear-gradient(-45deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 12px);}
+.cover-inner{position:relative;z-index:1;text-align:center;}
+.c-sub{color:#888;font-size:15px;letter-spacing:5px;margin-bottom:8px;}
+.c-title{font-size:clamp(70px,11vw,140px);font-weight:900;line-height:1;display:flex;position:relative;}
+.c-port{background:linear-gradient(135deg,#fff,#777,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.c-folio{-webkit-text-stroke:2px rgba(255,255,255,.25);color:transparent;}
+.c-year{position:absolute;top:-55px;right:-70px;color:#666;font-size:20px;letter-spacing:2px;-webkit-text-fill-color:#666;}
+.c-name{color:#fff;font-size:clamp(15px,2.5vw,26px);letter-spacing:8px;margin-top:18px;}
+
+/* HOME */
+#home{background:#ddd;display:flex;align-items:center;padding:0 70px 0 50px;}
+.h-text{flex:1;}
+.h-hi{font-size:clamp(26px,3.5vw,50px);font-weight:700;}
+.h-name{font-size:clamp(32px,5vw,68px);font-weight:900;color:#1500ff;line-height:1.05;}
+.h-role{font-size:clamp(26px,3.5vw,50px);font-weight:700;margin-bottom:28px;}
+.btn-about{display:inline-block;background:#1500ff;color:#fff;text-decoration:none;padding:13px 34px;border-radius:50px;font-size:15px;font-weight:700;letter-spacing:2px;transition:.3s;}
+.btn-about:hover{background:#0a00cc;transform:scale(1.04);}
+.h-photo{width:40%;max-width:420px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;}
+.h-photo img{max-height:82vh;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 30px rgba(0,0,0,.15));}
+.h-photo-placeholder{width:260px;height:360px;background:linear-gradient(to top,#ddd,#ccc);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#999;font-size:13px;border:2px dashed #aaa;}
+
+/* INNER PAGES */
+.inner{background:#ddd;display:flex;min-height:100vh;}
+.inner-body{margin-left:280px;flex:1;padding:50px 70px 60px 50px;display:flex;flex-direction:column;justify-content:center;}
+.sec-title{border:3px solid #111;display:inline-block;padding:12px 36px;margin-bottom:34px;}
+.sec-title h2{font-size:clamp(30px,5vw,70px);font-weight:900;text-transform:uppercase;}
+.footer-line{position:absolute;bottom:18px;left:280px;right:60px;display:flex;justify-content:space-between;align-items:center;}
+.footer-line span{font-size:13px;color:#666;font-weight:600;}
+.footer-line hr{flex:1;border:none;border-top:1px solid #888;margin:0 14px;}
+
+/* ABOUT */
+.about-text{font-size:clamp(15px,1.8vw,21px);line-height:1.95;text-align:center;max-width:620px;}
+
+/* RESUME */
+.r-label{background:#1500ff;color:#fff;display:inline-block;padding:3px 14px;font-size:13px;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+.r-block{margin-bottom:22px;}
+.r-block h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+.r-block p{font-size:14px;color:#444;margin-bottom:3px;}
+.r-arrow{display:flex;gap:10px;font-size:13px;color:#444;margin-bottom:3px;}
+.r-arrow::before{content:'——→';color:#6070ff;font-size:11px;flex-shrink:0;margin-top:1px;}
+.r-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px;}
+.sk{font-size:13px;margin-bottom:5px;color:#333;}
+.ci{font-size:13px;margin-bottom:5px;color:#333;display:flex;align-items:center;gap:6px;}
+.ci::before{content:'■';color:#1500ff;font-size:9px;}
+
+/* PORTFOLIO */
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;}
+.p-card{border-radius:10px;overflow:hidden;aspect-ratio:1;background:#c0c0c0;position:relative;cursor:pointer;transition:.3s;}
+.p-card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(0,0,0,.25);}
+.p-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.p-overlay{position:absolute;inset:0;background:rgba(21,0,255,0);display:flex;align-items:flex-end;padding:10px;transition:.3s;}
+.p-card:hover .p-overlay{background:rgba(21,0,255,.55);}
+.p-label{color:#fff;font-size:12px;font-weight:700;opacity:0;transition:.3s;text-shadow:0 1px 4px rgba(0,0,0,.7);}
+.p-card:hover .p-label{opacity:1;}
+.p-add{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#bbb;border-radius:10px;aspect-ratio:1;cursor:pointer;transition:.3s;font-size:13px;font-weight:700;color:#555;}
+.p-add:hover{background:#aaa;}
+.upload-btn{background:#1500ff;color:#fff;border:none;padding:14px 36px;border-radius:50px;font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;font-family:'Barlow',sans-serif;transition:.3s;}
+.upload-btn:hover{background:#0a00cc;}
+.empty-state{text-align:center;padding:50px 20px;grid-column:1/-1;}
+.empty-state p{font-size:16px;color:#888;margin:10px 0 20px;}
+
+/* CERTIFICATES */
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.c-card{background:#f0f0f0;border-radius:10px;overflow:hidden;border-left:4px solid #1500ff;transition:.3s;}
+.c-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.15);}
+.c-card img{width:100%;height:175px;object-fit:cover;object-position:top;cursor:pointer;display:block;}
+.c-info{padding:12px 14px;}
+.c-info h4{font-size:14px;font-weight:700;margin-bottom:3px;}
+.c-info p{font-size:12px;color:#666;}
+.c-info .issuer{font-size:11px;color:#1500ff;font-weight:700;margin-top:4px;}
+
+/* CONTACT */
+.ct-item{margin-bottom:26px;}
+.ct-item h3{font-size:22px;font-weight:700;margin-bottom:5px;}
+.ct-item a,.ct-item p{font-size:17px;color:#333;text-decoration:none;transition:.2s;}
+.ct-item a:hover{color:#1500ff;}
+
+/* LIGHTBOX */
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:9999;align-items:center;justify-content:center;}
+#lb.on{display:flex;}
+#lb-img{max-width:88vw;max-height:86vh;border-radius:8px;object-fit:contain;}
+.lb-x{position:absolute;top:18px;right:26px;color:#fff;font-size:40px;cursor:pointer;background:none;border:none;line-height:1;}
+.lb-arr{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;font-size:26px;cursor:pointer;padding:12px 16px;border-radius:50%;transition:.2s;}
+.lb-arr:hover{background:rgba(21,0,255,.6);}
+#lb-prev{left:18px;}
+#lb-next{right:18px;}
+#lb-count{position:absolute;bottom:16px;color:#aaa;font-size:13px;}
+
+/* EXPORT BTN */
+#exp-btn{position:fixed;bottom:22px;left:22px;z-index:1001;background:#111;color:#fff;border:none;padding:11px 20px;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;letter-spacing:1px;transition:.3s;display:flex;align-items:center;gap:7px;}
+#exp-btn:hover{background:#1500ff;}
+</style>
+</head>
+<body>
+
+<!-- HIDDEN INPUTS -->
+<input type="file" id="inp-photo" accept="image/*" style="display:none"/>
+<input type="file" id="inp-port" accept="image/*" multiple style="display:none"/>
+<input type="file" id="inp-cert" accept="image/*" multiple style="display:none"/>
+
+<!-- EXPORT BUTTON -->
+<button id="exp-btn" onclick="doExport()">⬇️ تحميل الموقع الكامل</button>
+
+<!-- RIGHT NAV -->
+<nav class="rnav">
+  <a href="#cover"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a>
+  <a href="#about"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/></svg></a>
+  <a href="#resume"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15h8v2H8zm0-4h8v2H8zm0-4h5v2H8z"/></svg></a>
+  <a href="#portfolio"><svg viewBox="0 0 24 24"><path d="M20 4h-3.17L15 2H9L7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg></a>
+  <a href="#certs"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></a>
+  <a href="#contact"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></a>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-photo" id="sb-photo" onclick="document.getElementById('inp-photo').click()">
+    <div class="sb-photo-placeholder" id="sb-placeholder">
+      <span style="font-size:28px">📸</span>
+      <span>انقر لإضافة صورتك</span>
+    </div>
+    <img id="sb-img" src="" alt="" style="display:none"/>
+  </div>
+  <nav class="sb-menu" id="sb-menu">
+    <a href="#home" data-s="home">HOME</a>
+    <a href="#about" data-s="about">ABOUT ME</a>
+    <a href="#resume" data-s="resume">RESUME</a>
+    <a href="#portfolio" data-s="portfolio">PORTFOLIO</a>
+    <a href="#certs" data-s="certs">Certificates</a>
+    <a href="#contact" data-s="contact">contact</a>
+  </nav>
+</aside>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-inner">
+    <p class="c-sub">GRAPHIC DESIGNER</p>
+    <div class="c-title">
+      <span class="c-port">PORT</span><span class="c-folio">FOLIO</span>
+      <span class="c-year">2025</span>
+    </div>
+    <p class="c-name">M O H A M E D &nbsp; A H M E D &nbsp; E M A M</p>
+  </div>
+</section>
+
+<!-- HOME -->
+<section id="home">
+  <div class="h-text">
+    <p class="h-hi">HI THERE</p>
+    <p class="h-name">IM MOHAMED</p>
+    <p class="h-role">GRAPHIC DESIGNER</p>
+    <a href="#about" class="btn-about">MORE ABOUT ME</a>
+  </div>
+  <div class="h-photo" id="h-photo" onclick="document.getElementById('inp-photo').click()">
+    <div class="h-photo-placeholder" id="h-placeholder">
+      <span style="font-size:32px">📸</span>
+      <span>انقر لإضافة صورتك</span>
+    </div>
+    <img id="h-img" src="" alt="Mohamed" style="display:none"/>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="inner">
+  <div class="inner-body">
+    <div class="sec-title"><h2>ABOUT ME</h2></div>
+    <p class="about-text">I am a graphic designer and visual content creator specializing in leveraging artificial intelligence to create modern designs, stunning videos, and visual experiences that combine creativity and technology. I am passionate about creating impactful visual identities and telling visual stories that capture the brand's spirit and engage audiences in innovative ways.</p>
+  </div>
+  <div class="footer-line"><span>Graphic Design</span><hr/><span>MOHAMED EMAM</span></div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="inner">
+  <div class="inner-body">
+    <div class="sec-title"><h2>RESUME</h2></div>
+    <div class="r-block">
+      <span class="r-label">EDUCATION</span>
+      <h3>Faculty of Commerce, Accounting Department</h3>
+      <p>Benha University – 2025 Graduate</p>
+    </div>
+    <div class="r-block">
+      <span class="r-label">WORK EXPERIENCE</span>
+      <h3>La Vie Agency – Egypt &nbsp;<span style="font-weight:400;font-size:14px">Graphic Designer & AI Specialist</span></h3>
+      <div class="r-arrow">Created social media campaign designs</div>
+      <div class="r-arrow">Artificial intelligence video production</div>
+      <div class="r-arrow">Using AI in image creation</div>
+      <br/>
+      <h3>ZY Gym (Remote – Egypt) &nbsp;<span style="font-weight:400;font-size:14px">Freelance Graphic Designer 2025</span></h3>
+      <div class="r-arrow">Handled full remote design projects for clients</div>
+      <div class="r-arrow">Collaborated with online teams on creative tasks</div>
+    </div>
+    <div class="r-cols">
+      <div>
+        <span class="r-label">Skills</span><br/><br/>
+        <p class="sk">Social Media Design</p>
+        <p class="sk">AI Advertising Industry</p>
+        <p class="sk">Branding & Visual Identity</p>
+        <p class="sk">AI Tools (ChatGPT · Kling AI · Nordy AI)</p>
+        <p class="sk">Basic Photography & Photo Editing</p>
+      </div>
+      <div>
+        <span class="r-label">Courses & Certifications</span><br/><br/>
+        <p class="ci">ICDL</p>
+        <p class="ci">3D MAX & DECOUR & AUTOCAD</p>
+        <p class="ci">Graphic Design</p>
+        <p class="ci">One MILLION PROMPTERS</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-line"><span>Graphic Design</span><hr/><span>MOHAMED EMAM</span></div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="inner">
+  <div class="inner-body">
+    <div class="sec-title"><h2>PORTFOLIO</h2></div>
+    <div class="p-grid" id="p-grid">
+      <div class="empty-state">
+        <span style="font-size:44px">🖼️</span>
+        <p>اضغط لإضافة صور أعمالك</p>
+        <button class="upload-btn" onclick="document.getElementById('inp-port').click()">📁 اختر صور الأعمال</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-line"><span>Graphic Design</span><hr/><span>MOHAMED EMAM</span></div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certs" class="inner">
+  <div class="inner-body">
+    <div class="sec-title"><h2>Certificates</h2></div>
+    <div class="c-grid" id="c-grid">
+      <div class="empty-state" style="grid-column:1/-1">
+        <span style="font-size:44px">🎓</span>
+        <p>اضغط لإضافة صور الشهادات</p>
+        <button class="upload-btn" onclick="document.getElementById('inp-cert').click()">📁 اختر صور الشهادات</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-line"><span>Graphic Design</span><hr/><span>MOHAMED EMAM</span></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="inner">
+  <div class="inner-body">
+    <div class="sec-title"><h2>Contact</h2></div>
+    <div class="ct-item">
+      <h3>Email:</h3>
+      <a href="mailto:mohamedemam5454@gmail.com">mohamedemam5454@gmail.com</a>
+    </div>
+    <div class="ct-item">
+      <h3>Phone:</h3>
+      <a href="tel:01116478387">01116478387</a>
+    </div>
+    <div class="ct-item">
+      <h3>Behance:</h3>
+      <a href="https://www.behance.net/mohamedemam79" target="_blank">behance.net/mohamedemam79</a>
+    </div>
+  </div>
+  <div class="footer-line"><span>Graphic Design</span><hr/><span>MOHAMED EMAM</span></div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <button class="lb-x" id="lb-close">×</button>
+  <button class="lb-arr" id="lb-prev">&#8592;</button>
+  <img id="lb-img" src="" alt=""/>
+  <button class="lb-arr" id="lb-next">&#8594;</button>
+  <span id="lb-count"></span>
+</div>
+
+<script>
+// ── STATE ──
+var photoSrc = '';
+var portImgs = [];
+var certImgs = [];
+var lbPool   = [];
+var lbIdx    = 0;
+
+var portLabels = [
+  'Golden Gym – Logo','Golden Gym – Men Polo','Golden Gym – Logo Dark',
+  'Golden Gym – Business Card','Golden Gym – T-Shirt Back','Golden Gym – Invitation Card',
+  'Golden Gym – Women T-Shirt','ZY Gym – Choose Your Path','Euro Brand – Winter Sale',
+  'Euro Brand – Winter Collection','ZY Gym – October Victory','ZY Gym – لا تخاف',
+  'ZY Gym – استثمر في صحتك'
+];
+var certData = [
+  {t:'1 Million Prompters', d:'شهادة إتمام · Dubai Future Foundation'},
+  {t:'AutoCAD 2D & 3D Course', d:'Certificate of Completion · Grade A · 9/1/2025'},
+  {t:'ICDL Certificate', d:'MS Office 2021 · Degree: Excellent · 2021'},
+  {t:'Graphic Design', d:'Photoshop · Illustrator · InDesign · Excellent'}
+];
+
+// ── PHOTO ──
+function setPhoto(src){
+  photoSrc = src;
+  var hImg = document.getElementById('h-img');
+  var hPl  = document.getElementById('h-placeholder');
+  var sbImg= document.getElementById('sb-img');
+  var sbPl = document.getElementById('sb-placeholder');
+  hImg.src = src; hImg.style.display = 'block'; hPl.style.display = 'none';
+  sbImg.src= src; sbImg.style.display= 'block'; sbPl.style.display= 'none';
+}
+document.getElementById('inp-photo').addEventListener('change', function(e){
+  var f = e.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(ev){ setPhoto(ev.target.result); };
+  r.readAsDataURL(f);
+});
+
+// ── PORTFOLIO ──
+function buildPort(){
+  var grid = document.getElementById('p-grid');
+  if(portImgs.length === 0){
+    grid.innerHTML = '<div class="empty-state"><span style="font-size:44px">🖼️</span><p>اضغط لإضافة صور أعمالك</p><button class="upload-btn" onclick="document.getElementById(\'inp-port\').click()">📁 اختر صور الأعمال</button></div>';
+    return;
+  }
+  var html = '';
+  portImgs.forEach(function(src,i){
+    html += '<div class="p-card" onclick="openLB(portImgs,'+i+')">'
+          + '<img src="'+src+'" alt="'+(portLabels[i]||'Design '+(i+1))+'"/>'
+          + '<div class="p-overlay"><span class="p-label">'+(portLabels[i]||'Design '+(i+1))+'</span></div>'
+          + '</div>';
+  });
+  html += '<div class="p-add" onclick="document.getElementById(\'inp-port\').click()"><span style="font-size:26px">+</span><span>إضافة</span></div>';
+  grid.innerHTML = html;
+}
+
+document.getElementById('inp-port').addEventListener('change', function(e){
+  var files = Array.from(e.target.files); if(!files.length) return;
+  var done = 0;
+  files.forEach(function(f){
+    var r = new FileReader();
+    r.onload = function(ev){ portImgs.push(ev.target.result); done++; if(done===files.length) buildPort(); };
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+});
+
+// ── CERTIFICATES ──
+function buildCert(){
+  var grid = document.getElementById('c-grid');
+  if(certImgs.length === 0){
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><span style="font-size:44px">🎓</span><p>اضغط لإضافة صور الشهادات</p><button class="upload-btn" onclick="document.getElementById(\'inp-cert\').click()">📁 اختر صور الشهادات</button></div>';
+    return;
+  }
+  var html = '';
+  certImgs.forEach(function(src,i){
+    var info = certData[i]||{t:'Certificate '+(i+1), d:''};
+    html += '<div class="c-card">'
+          + '<img src="'+src+'" alt="'+info.t+'" onclick="openLB(certImgs,'+i+')"/>'
+          + '<div class="c-info"><h4>'+info.t+'</h4><p>'+info.d+'</p>'
+          + (certData[i]?'<p class="issuer">'+(i===0?'Dubai Future Foundation':i===1?'Platform Training Solutions':'Atlantis Company')+'</p>':'')
+          + '</div></div>';
+  });
+  if(certImgs.length < 4){
+    html += '<div class="p-add" onclick="document.getElementById(\'inp-cert\').click()"><span style="font-size:26px">+</span><span>إضافة</span></div>';
+  }
+  grid.innerHTML = html;
+}
+
+document.getElementById('inp-cert').addEventListener('change', function(e){
+  var files = Array.from(e.target.files); if(!files.length) return;
+  var done = 0;
+  files.forEach(function(f){
+    var r = new FileReader();
+    r.onload = function(ev){ certImgs.push(ev.target.result); done++; if(done===files.length) buildCert(); };
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+});
+
+// ── LIGHTBOX ──
+function openLB(pool, idx){
+  lbPool = pool; lbIdx = idx;
+  document.getElementById('lb-img').src = pool[idx];
+  document.getElementById('lb-count').textContent = (idx+1)+' / '+pool.length;
+  document.getElementById('lb').classList.add('on');
+}
+function closeLB(){ document.getElementById('lb').classList.remove('on'); }
+function lbNav(d){
+  lbIdx = (lbIdx+d+lbPool.length)%lbPool.length;
+  document.getElementById('lb-img').src = lbPool[lbIdx];
+  document.getElementById('lb-count').textContent = (lbIdx+1)+' / '+lbPool.length;
+}
+document.getElementById('lb-close').onclick = closeLB;
+document.getElementById('lb-prev').onclick  = function(){ lbNav(-1); };
+document.getElementById('lb-next').onclick  = function(){ lbNav(1); };
+document.getElementById('lb').addEventListener('click', function(e){ if(e.target===this) closeLB(); });
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape') closeLB();
+  if(e.key==='ArrowRight') lbNav(1);
+  if(e.key==='ArrowLeft')  lbNav(-1);
+});
+
+// ── SIDEBAR ──
+var sidebar = document.getElementById('sidebar');
+var coverEl = document.getElementById('cover');
+var sLinks  = document.querySelectorAll('.sb-menu a');
+var secIds  = ['home','about','resume','portfolio','certs','contact'];
+
+function updateSidebar(){
+  var sy = window.scrollY;
+  var ch = coverEl.offsetHeight;
+  sidebar.classList.toggle('show', sy > ch - 60);
+  var cur = 'home';
+  secIds.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && sy >= el.offsetTop - 200) cur = id;
+  });
+  sLinks.forEach(function(a){
+    a.classList.toggle('active', a.dataset.s === cur);
+  });
+}
+window.addEventListener('scroll', updateSidebar, {passive:true});
+updateSidebar();
+
+// ── EXPORT ──
+function doExport(){
+  var btn = document.getElementById('exp-btn');
+  btn.textContent = '⏳ جاري التجهيز...';
+  btn.disabled = true;
+
+  var portCards = portImgs.map(function(src,i){
+    return '<div class="p-card" onclick="openLB('+i+')"><img src="'+src+'" alt="'+(portLabels[i]||'Design')+'"/><div class="p-overlay"><span class="p-label">'+(portLabels[i]||'Design '+(i+1))+'</span></div></div>';
+  }).join('');
+
+  var certCards = certImgs.map(function(src,i){
+    var info = certData[i]||{t:'Certificate '+(i+1),d:''};
+    var iss = i===0?'Dubai Future Foundation':i===1?'Platform Training Solutions':'Atlantis Company';
+    return '<div class="c-card"><img src="'+src+'" alt="'+info.t+'" onclick="openLBc('+i+')"/><div class="c-info"><h4>'+info.t+'</h4><p>'+info.d+'</p><p class="issuer">'+iss+'</p></div></div>';
+  }).join('');
+
+  var sPhoto = photoSrc ? '<img src="'+photoSrc+'" style="width:100%;height:100%;object-fit:cover;object-position:top"/>' : '';
+  var hPhoto  = photoSrc ? '<img src="'+photoSrc+'" style="max-height:82vh;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 30px rgba(0,0,0,.15))"/>' : '';
+
+  var portJSON = JSON.stringify(portImgs);
+  var certJSON = JSON.stringify(certImgs);
+
+  var html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Mohamed Ahmed Emam | Graphic Designer</title>'
++ '<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&display=swap" rel="stylesheet"/>'
++ '<style>'
++ document.querySelector('style').textContent
++ '#exp-btn{display:none!important;}'
++ '</style></head><body>'
++ document.querySelector('nav.rnav').outerHTML
++ '<aside class="sidebar show" id="sidebar"><div class="sb-photo">'+sPhoto+'</div><nav class="sb-menu">'
++ '<a href="#home">HOME</a><a href="#about">ABOUT ME</a><a href="#resume">RESUME</a>'
++ '<a href="#portfolio">PORTFOLIO</a><a href="#certs">Certificates</a><a href="#contact">contact</a>'
++ '</nav></aside>'
++ document.getElementById('cover').outerHTML
++ '<section id="home"><div class="h-text">'+document.querySelector('.h-text').innerHTML+'</div><div class="h-photo">'+hPhoto+'</div></section>'
++ document.getElementById('about').outerHTML
++ document.getElementById('resume').outerHTML
++ '<section id="portfolio" class="inner"><div class="inner-body"><div class="sec-title"><h2>PORTFOLIO</h2></div><div class="p-grid">'+(portCards||'<p style="color:#888;padding:20px">No images</p>')+'</div></div><div class="footer-line"><span>Graphic Design</span><hr/><span>MOHAMED EMAM</span></div></section>'
++ '<section id="certs" class="inner"><div class="inner-body"><div class="sec-title"><h2>Certificates</h2></div><div class="c-grid">'+(certCards||'<p style="color:#888;padding:20px">No images</p>')+'</div></div><div class="footer-line"><span>Graphic Design</span><hr/><span>MOHAMED EMAM</span></div></section>'
++ document.getElementById('contact').outerHTML
++ document.getElementById('lb').outerHTML
++ '<script>'
++ 'var pI='+portJSON+';var cI='+certJSON+';var lbP=[],lbI=0;'
++ 'function openLB(i){lbP=pI;lbI=i;document.getElementById("lb-img").src=pI[i];document.getElementById("lb-count").textContent=(i+1)+" / "+pI.length;document.getElementById("lb").classList.add("on");}'
++ 'function openLBc(i){lbP=cI;lbI=i;document.getElementById("lb-img").src=cI[i];document.getElementById("lb-count").textContent=(i+1)+" / "+cI.length;document.getElementById("lb").classList.add("on");}'
++ 'function closeLB(){document.getElementById("lb").classList.remove("on");}'
++ 'function lbNav(d){lbI=(lbI+d+lbP.length)%lbP.length;document.getElementById("lb-img").src=lbP[lbI];document.getElementById("lb-count").textContent=(lbI+1)+" / "+lbP.length;}'
++ 'document.getElementById("lb-close").onclick=closeLB;'
++ 'document.getElementById("lb-prev").onclick=function(){lbNav(-1);};'
++ 'document.getElementById("lb-next").onclick=function(){lbNav(1);};'
++ 'document.getElementById("lb").addEventListener("click",function(e){if(e.target===this)closeLB();});'
++ 'document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")lbNav(1);if(e.key==="ArrowLeft")lbNav(-1);});'
++ 'var sb=document.getElementById("sidebar");var cv=document.getElementById("cover");'
++ 'window.addEventListener("scroll",function(){sb.classList.toggle("show",window.scrollY>cv.offsetHeight-60);},{passive:true});'
++ '<\/script></body></html>';
+
+  try{
+    var blob = new Blob([html],{type:'text/html;charset=utf-8'});
+    var url  = URL.createObjectURL(blob);
+    var a    = document.createElement('a');
+    a.href   = url;
+    a.download = 'mohamed-emam-portfolio.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+    btn.textContent = '✅ تم التحميل!';
+    setTimeout(function(){ btn.textContent='⬇️ تحميل الموقع الكامل'; btn.disabled=false; }, 3000);
+  } catch(err){
+    alert('خطأ في التحميل: '+err.message);
+    btn.textContent = '⬇️ تحميل الموقع الكامل';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
